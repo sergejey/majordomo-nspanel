@@ -11,6 +11,8 @@
 
 //Define('NSPANEL_USE_DEMO_CONFIG', DIR_MODULES . 'nspanel/sample_config.inc.php');
 
+include_once(dirname(__FILE__) . '/nspanel_text.inc.php');
+
 class nspanel extends module
 {
     /**
@@ -26,6 +28,16 @@ class nspanel extends module
         $this->title = "NSPanel";
         $this->module_category = "<#LANG_SECTION_DEVICES#>";
         $this->checkInstalled();
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        return nspanel_text($key, $default);
     }
 
     /**
@@ -664,7 +676,7 @@ class nspanel extends module
         if (!isset($panel['ID'])) return;
 
         if (defined('NSPANEL_USE_DEMO_CONFIG')) {
-            DebMes("Processing (" . $panel['TITLE'] . ")  $topic :\n$msg", 'nspanel');
+            DebMes(sprintf($this->t('NSPANEL_LOG_PROCESSING', "Processing (%s) %s:\n%s"), $panel['TITLE'], $topic, $msg), 'nspanel');
         }
 
         $config = $this->getPanelConfig($panel['PANEL_CONFIG']);

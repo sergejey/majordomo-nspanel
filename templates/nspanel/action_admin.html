@@ -19,27 +19,27 @@
  <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form">
   <div class="form-group[#if ERR_MQTT_HOST#] has-error[#endif#]">
    <label class="control-label">
-    MQTT host:
+    <#LANG_NSPANEL_MQTT_HOST#>:
    </label>
    <input type="text" name="mqtt_host" value="[#MQTT_HOST#]" class="form-control">
   </div>
   <div class="form-group[#if ERR_MQTT_PORT#] has-error[#endif#]">
    <label class="control-label">
-    MQTT port:
+    <#LANG_NSPANEL_MQTT_PORT#>:
    </label>
    <input type="text" name="mqtt_port" value="[#MQTT_PORT#]" class="form-control">
   </div>
 
   <div class="form-group[#if ERR_MQTT_QUERY#] has-error[#endif#]">
    <label class="control-label">
-    MQTT base topic:
+    <#LANG_NSPANEL_MQTT_BASE_TOPIC#>:
    </label>
    <input type="text" name="mqtt_query" value="[#MQTT_QUERY#]" class="form-control">
-   <div class="help-block">Use "," for multiple topics</div>
+   <div class="help-block"><#LANG_NSPANEL_MULTIPLE_TOPICS_HELP#></div>
   </div>
   <div class="form-group>
         <label class="control-label">
-  Authorization required:
+  <#LANG_NSPANEL_AUTH_REQUIRED#>:
   </label>
   <input type="radio" value="1" name="mqtt_auth" [#if MQTT_AUTH="1"#] checked[#endif#]> <#LANG_YES#>
   <input type="radio" value="0" name="mqtt_auth" [#if MQTT_AUTH!="1"#] checked[#endif#]> <#LANG_NO#>
@@ -61,7 +61,7 @@
 </div>
 
 <div class="form-group">
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_UPDATE#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_UPDATE#></button>
  <input type="hidden" name="view_mode" value="update_settings">
  <input type="hidden" name="mode" value="update">
 </div>

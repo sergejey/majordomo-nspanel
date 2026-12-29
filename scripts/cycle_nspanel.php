@@ -15,7 +15,7 @@ include_once(DIR_MODULES . 'nspanel/nspanel.class.php');
 $nspanel_module = new nspanel();
 $nspanel_module->getConfig();
 
-echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
+echo date("H:i:s") . ' ' . sprintf($nspanel_module->t('NSPANEL_LOG_RUNNING', 'running %s'), basename(__FILE__)) . PHP_EOL;
 
 $client_name = "MajorDoMo NSPanel";
 $client_name = $client_name . ' (#' . uniqid() . ')';
@@ -60,14 +60,14 @@ if ($nspanel_module->config['MQTT_AUTH']) {
 
 $query_list = explode(',', $query);
 $total = count($query_list);
-echo date('H:i:s') . " Topics to watch: $query (Total: $total)\n";
+echo date('H:i:s') . ' ' . sprintf($nspanel_module->t('NSPANEL_LOG_TOPICS', 'Topics to watch: %s (Total: %d)'), $query, $total) . "\n";
 for ($i = 0; $i < $total; $i++) {
     $path = trim($query_list[$i]);
-    echo date('H:i:s') . " Path: $path\n";
+    echo date('H:i:s') . ' ' . sprintf($nspanel_module->t('NSPANEL_LOG_PATH', 'Path: %s'), $path) . "\n";
     $topics[$path] = array("qos" => 0, "function" => "procmsg");
 }
 foreach ($topics as $k => $v) {
-    echo date('H:i:s') . " Subscribing to: $k  \n";
+    echo date('H:i:s') . ' ' . sprintf($nspanel_module->t('NSPANEL_LOG_SUBSCRIBING', 'Subscribing to: %s'), $k) . "\n";
     $rec = array($k => $v);
     $mqtt_client->subscribe($rec, 0);
 }
@@ -118,7 +118,7 @@ function procmsg($topic, $msg)
     global $nspanel_module;
 
     if (!isset($topic) || !isset($msg)) return false;
-    echo date("Y-m-d H:i:s") . " Received from {$topic} ($did, $from_hub): $msg\n";
+    echo date("Y-m-d H:i:s") . ' ' . sprintf($nspanel_module->t('NSPANEL_LOG_RECEIVED', 'Received from %s (%s, %s): %s'), $topic, $did, $from_hub, $msg) . "\n";
     if (function_exists('callAPI')) {
         callAPI('/api/module/nspanel', 'POST', array('topic' => $topic, 'msg' => $msg));
     } else {
@@ -126,4 +126,4 @@ function procmsg($topic, $msg)
     }
 }
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($nspanel_module->t('NSPANEL_LOG_UNEXPECTED_CLOSE', 'Unexpected close of cycle: %s'), basename(__FILE__)));
