@@ -22,16 +22,16 @@
 <!-- PANEL_CONFIG (varchar) -->
 <div class="form-group[#if ERR_MQTT_PATH#] has-error[#endif#]">
  <label for="mqtt_path" class="col-lg-3 control-label">
- MQTT path:
+ <#LANG_NSPANEL_MQTT_PATH#>:
  </label>
  <div class="col-lg-9"><input id="mqtt_path" name="mqtt_path" value="[#MQTT_PATH#]" type="text" class="form-control"></div>
 </div>
 <div class="form-group">
         <div class="col-lg-offset-3 col-lg-4">
  [#if ID!=""#]
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
  [#else ID#]
- <button type="submit" name="subm" value="Add" class="btn btn-primary"><#LANG_ADD#></button>
+ <button type="submit" name="subm" value="<#LANG_ADD#>" class="btn btn-primary"><#LANG_ADD#></button>
  [#endif ID#]
  <a href="?" class="btn btn-default "><#LANG_CANCEL#></a>
 <input type="hidden" name="id" value="<#ID#>">
